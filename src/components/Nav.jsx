@@ -9,7 +9,7 @@ export function Nav() {
   const [isMobileMenuShown, setIsMobileMenuShown] = useState(false);
 
   return (
-    <nav className=" flex flex-wrap justify-between items-center ">
+    <nav className="z-10 relative flex flex-wrap justify-between items-center ">
       {/* Logo */}
       <a href="#">
         <NikeLogo className="h-20 w-20" />
@@ -31,7 +31,7 @@ export function Nav() {
           {ROUTES.map((route, idx) => {
             return (
               <li
-                className={`rounded px-3 py-2 cursor-pointer ${idx == 0 ? "bg-blue-500 lg:bg-transparent text-white lg:text-blue-500" : "hover:bg-gray-100"}`}
+                className={`lg:hover:text-blue-500 lg:hover:bg-transparent rounded px-3 py-2 cursor-pointer ${idx == 0 ? "bg-blue-500 lg:bg-transparent text-white lg:text-blue-500" : "hover:bg-gray-100"} ${idx >= 3 && "lg:text-white"}`}
                 key={route}
               >
                 {route}
@@ -42,8 +42,8 @@ export function Nav() {
       </div>
 
       {/* Cart button */}
-      <div className="fixed lef-4 bottom-4 lg:static">
-        <div className="flex-center h-12 w-12  rounded-full bg-white shadow-md">
+      <div className="fixed lef-4 bottom-4 lg:static lg:mr-8">
+        <div className="cursor-pointer flex-center h-12 w-12  rounded-full bg-white shadow-md">
           <TbShoppingBag />
         </div>
       </div>
