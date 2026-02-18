@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
+@tailwind base;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Nunito Sans Variable", sans-serif;
+  }
+}
 
 @layer utilities {
   .flex-center {
