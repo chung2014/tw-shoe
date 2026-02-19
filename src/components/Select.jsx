@@ -5,7 +5,7 @@ export function Select({ title, options }) {
     <div className="relative">
       <select
         defaultValue={""}
-        className="w-24 appearance-none border border-gray-300 p-4 bg-white"
+        className="w-24 appearance-none border border-gray-300 bg-white p-4"
       >
         <option value="" disabled hidden>
           {title}
@@ -15,7 +15,7 @@ export function Select({ title, options }) {
         ))}
       </select>
 
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex-center pr-3 ">
+      <div className="flex-center pointer-events-none absolute inset-y-0 right-0 pr-3">
         <IoIosArrowDown />
       </div>
     </div>
