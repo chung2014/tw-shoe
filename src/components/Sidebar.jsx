@@ -2,7 +2,7 @@ export function Sidebar({ children, isOpen, onClickClose }) {
   return (
     <div>
       <div
-        className={`p-5 ${isOpen ? "translate-x-0" : "translate-x-full"} fixed top-0 right-0 z-50 h-full w-full transform bg-amber-200 transition duration-300 md:w-[50%] lg:w-[35%]`}
+        className={`overflow-y-auto p-5 ${isOpen ? "translate-x-0" : "translate-x-full"} fixed top-0 right-0 z-50 h-full w-full transform bg-white transition duration-300 md:w-[50%] lg:w-[35%]`}
       >
         <button
           onClick={onClickClose}
