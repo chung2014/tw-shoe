@@ -5,7 +5,7 @@ import { RxHamburgerMenu } from "react-icons/rx";
 
 const ROUTES = ["Home", "About", "Services", "Pricing", "Contact"];
 
-export function Nav() {
+export function Nav({ onClickShoppingBtn }) {
   const [isMobileMenuShown, setIsMobileMenuShown] = useState(false);
 
   return (
@@ -42,7 +42,10 @@ export function Nav() {
       </div>
 
       {/* Cart button */}
-      <div className="fixed lef-4 bottom-4 lg:static lg:mr-8">
+      <div
+        onClick={onClickShoppingBtn}
+        className="fixed lef-4 bottom-4 lg:static lg:mr-8"
+      >
         <div className="cursor-pointer flex-center h-12 w-12  rounded-full bg-white shadow-md">
           <TbShoppingBag />
         </div>
