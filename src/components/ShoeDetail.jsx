@@ -1,8 +1,10 @@
-import nike1 from "../assets/n1-min.png";
+import { useState } from "react";
 import { QTY, SIZE } from "../constant";
 import { Select } from "./Select";
 
-export function ShoeDetail({ shoe }) {
+export function ShoeDetail({ shoe, onClickAdd }) {
+  const [form, setForm] = useState({ qty: null, size: null });
+
   return (
     <div className="flex flex-col space-y-4 lg:flex-row-reverse dark:text-white">
       {/* Shoe image */}
@@ -19,13 +21,26 @@ export function ShoeDetail({ shoe }) {
           <div className="text-3xl font-extrabold md:text-6xl">
             {shoe.price} $
           </div>
-          <Select title="QTY" options={QTY} />
-          <Select title="SIZE" options={SIZE} />
+          <Select
+            value={form.qty}
+            onChange={(qty) => setForm({ ...form, qty })}
+            title="QTY"
+            options={QTY}
+          />
+          <Select
+            value={form.size}
+            onChange={(size) => setForm({ ...form, size })}
+            title="SIZE"
+            options={SIZE}
+          />
         </div>
 
         {/* Shoe buttons and links */}
         <div className="space-x-10">
-          <button className="h-14 w-44 bg-black text-white hover:bg-gray-900 active:bg-gray-700 dark:bg-white dark:text-black">
+          <button
+            onClick={() => onClickAdd(shoe, form.qty, form.size)}
+            className="h-14 w-44 bg-black text-white hover:bg-gray-900 active:bg-gray-700 dark:bg-white dark:text-black"
+          >
             Add to bag
           </button>
           <a
