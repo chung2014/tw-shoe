@@ -39,6 +39,13 @@ export default function App() {
     );
   };
 
+  const removeFormCart = (productId) => {
+    const updatedCardItems = [...cartItems].filter(
+      (item) => item.product.id !== productId,
+    );
+    setCarItems(updatedCardItems);
+  };
+
   const addToCart = (product, qty, size) => {
     if (qty && size) {
       const updatedCardItems = [...cartItems];
@@ -65,7 +72,7 @@ export default function App() {
         isOpen={isSidebarOpen}
         onClickClose={() => setIsSidebarOpen(false)}
       >
-        <Cart cartItems={cartItems} />
+        <Cart cartItems={cartItems} onClickTrash={removeFormCart} />
       </Sidebar>
       <div className="fixed right-4 bottom-4">
         <button
