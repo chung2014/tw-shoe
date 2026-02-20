@@ -9,7 +9,7 @@ export function Nav({ onClickShoppingBtn }) {
   const [isMobileMenuShown, setIsMobileMenuShown] = useState(false);
 
   return (
-    <nav className="z-10 relative flex flex-wrap justify-between items-center ">
+    <nav className="relative z-10 flex flex-wrap items-center justify-between">
       {/* Logo */}
       <a href="#">
         <NikeLogo className="h-20 w-20" />
@@ -18,20 +18,20 @@ export function Nav({ onClickShoppingBtn }) {
       {/* Burger button */}
       <button
         onClick={() => setIsMobileMenuShown(!isMobileMenuShown)}
-        className="lg:hidden hover:bg-gray-100 rounded-lg p-2 focus:ring-2 focus:ring-gray-200"
+        className="rounded-lg p-2 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 lg:hidden"
       >
         <RxHamburgerMenu size={25} />
       </button>
 
       {/* Menu list */}
       <div
-        className={`${!isMobileMenuShown && "hidden"} w-full lg:w-auto lg:block`}
+        className={`${!isMobileMenuShown && "hidden"} w-full lg:block lg:w-auto`}
       >
-        <ul className="lg:space-x-8 flex flex-col lg:flex-row bg-gray-50 text-lg border lg:border-none border-gray-50 lg:bg-transparent rounded-lg p-4">
+        <ul className="flex flex-col rounded-lg border border-gray-50 bg-gray-50 p-4 text-lg lg:flex-row lg:space-x-8 lg:border-none lg:bg-transparent">
           {ROUTES.map((route, idx) => {
             return (
               <li
-                className={`lg:hover:text-blue-500 lg:hover:bg-transparent rounded px-3 py-2 cursor-pointer ${idx == 0 ? "bg-blue-500 lg:bg-transparent text-white lg:text-blue-500" : "hover:bg-gray-100"} ${idx >= 3 && "lg:text-white"}`}
+                className={`cursor-pointer rounded px-3 py-2 lg:hover:bg-transparent lg:hover:text-blue-500 ${idx == 0 ? "bg-blue-500 text-white lg:bg-transparent lg:text-blue-500" : "hover:bg-gray-100"} ${idx >= 3 && "lg:text-white"}`}
                 key={route}
               >
                 {route}
@@ -44,9 +44,9 @@ export function Nav({ onClickShoppingBtn }) {
       {/* Cart button */}
       <div
         onClick={onClickShoppingBtn}
-        className="fixed lef-4 bottom-4 lg:static lg:mr-8"
+        className="lef-4 fixed bottom-4 lg:static lg:mr-8"
       >
-        <div className="cursor-pointer flex-center h-12 w-12  rounded-full bg-white shadow-md">
+        <div className="flex-center h-12 w-12 cursor-pointer rounded-full bg-white shadow-md">
           <TbShoppingBag />
         </div>
       </div>
