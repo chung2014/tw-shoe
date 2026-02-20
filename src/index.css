@@ -15,9 +15,15 @@
   }
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Animations */
 
 @theme {
+  --color-night: #0d1120;
+  --color-night-50: #171e2c;
+  --color-night-500: #0d1120;
+
   --animate-wiggle: wiggle 1s ease-in-out infinite;
   @keyframes wiggle {
     0% {
