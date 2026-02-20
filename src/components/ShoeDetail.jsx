@@ -4,7 +4,7 @@ import { Select } from "./Select";
 
 export function ShoeDetail() {
   return (
-    <div className="flex flex-col space-y-4 lg:flex-row-reverse">
+    <div className="flex flex-col space-y-4 lg:flex-row-reverse dark:text-white">
       {/* Shoe image */}
       <div className="flex-1 lg:-mt-32 lg:ml-28">
         <div className="flex-center h-full bg-gradient-to-br from-[#F637CF] from-5% via-[#E3D876] via-40% to-[#4DD4C6]">
